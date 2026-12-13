@@ -80,11 +80,143 @@ h1, h2 { text-align: center; margin-top: 0; }
 
 <script>
 const rawBank = {
-  "भौतिकी (Physics)": {
-    "अध्याय 1: वैद्युत आवेश तथा क्षेत्र": [
-      { q: "विद्युत आवेश का SI मात्रक क्या है?", opts: ["वोल्ट", "कूलॉम", "एम्पियर", "ओम"], ans: 1 },
-      { q: "1 कूलॉम आवेश में कितने इलेक्ट्रॉन होते हैं?", opts: ["6.25 x 10^18", "1.6 x 10^-19", "9 x 10^9", "3 x 10^8"], ans: 0 },
-      { q: "विद्युत क्षेत्र की तीव्रता का SI मात्रक क्या है?", opts: ["N/C", "V/m^2", "J/C", "C/m"], ans: 0 }
+  "भौतिकी (Physics)": questions = [
+("विद्युत आवेश का SI मात्रक क्या है?",["कूलॉम","एम्पियर","वोल्ट","ओम"],0),
+("इलेक्ट्रॉन पर आवेश कितना होता है?",["+1.6 × 10⁻¹⁹ C","−1.6 × 10⁻¹⁹ C","शून्य","+3.2 × 10⁻¹⁹ C"],1),
+("प्रोटॉन पर कौन-सा आवेश होता है?",["ऋणात्मक","धनात्मक","उदासीन","कोई नहीं"],1),
+("न्यूट्रॉन पर आवेश कितना होता है?",["धनात्मक","ऋणात्मक","शून्य","अनंत"],2),
+("समान आवेशों के बीच कैसा बल लगता है?",["आकर्षण","प्रतिकर्षण","शून्य","कोई नहीं"],1),
+("असमान आवेशों के बीच कैसा बल लगता है?",["प्रतिकर्षण","आकर्षण","शून्य","अनंत"],1),
+("कूलॉम के नियम में बल किसके व्युत्क्रमानुपाती होता है?",["r","r²","1/r","r³"],1),
+("निर्वात में कूलॉम नियतांक का मान कितना है?",["9 × 10⁹","3 × 10⁸","1.6 × 10⁻¹⁹","6.67 × 10⁻¹¹"],0),
+("विद्युत क्षेत्र का SI मात्रक क्या है?",["N/C","C/N","J/C","ओम"],0),
+("विद्युत क्षेत्र की दिशा किस दिशा में होती है?",["ऋणात्मक परीक्षण आवेश पर बल","धनात्मक परीक्षण आवेश पर बल","उत्तर दिशा","दक्षिण दिशा"],1),
+("विद्युत क्षेत्र रेखाएँ किस आवेश से निकलती हैं?",["ऋणात्मक","धनात्मक","दोनों से","न्यूट्रॉन से"],1),
+("विद्युत क्षेत्र रेखाएँ कहाँ समाप्त होती हैं?",["धनात्मक आवेश","ऋणात्मक आवेश","न्यूट्रॉन","अनंत पर ही"],1),
+("विद्युत क्षेत्र रेखाएँ एक-दूसरे को काटती हैं?",["हाँ","नहीं","कभी-कभी","हमेशा"],1),
+("विद्युत द्विध्रुव में कितने आवेश होते हैं?",["एक","दो","तीन","चार"],1),
+("विद्युत द्विध्रुव आघूर्ण का SI मात्रक क्या है?",["कूलॉम-मीटर","न्यूटन","वोल्ट","एम्पियर"],0),
+("विद्युत द्विध्रुव आघूर्ण की दिशा क्या होती है?",["धन से ऋण","ऋण से धन","उत्तर से दक्षिण","दक्षिण से उत्तर"],1),
+("आवेश संरक्षण का सिद्धांत क्या बताता है?",["आवेश नष्ट होता है","आवेश उत्पन्न होता है","कुल आवेश संरक्षित रहता है","आवेश हमेशा बढ़ता है"],2),
+("आवेश का क्वांटीकरण सूत्र क्या है?",["q=ne","q=n/e","q=e/n","q=n+e"],0),
+("एक कूलॉम में लगभग कितने मूल आवेश होते हैं?",["6.25 × 10¹⁸","1.6 × 10⁻¹⁹","9 × 10⁹","3 × 10⁸"],0),
+("विद्युत फ्लक्स का SI मात्रक क्या है?",["N m²/C","N/C","C/m²","J/C"],0),
+("गाउस का नियम किससे संबंधित है?",["विद्युत फ्लक्स","चुंबकीय बल","गुरुत्व बल","धारा"],0),
+("गाउस के नियम का सूत्र क्या है?",["Φ=q/ε₀","Φ=qε₀","Φ=ε₀/q","Φ=q²/ε₀"],0),
+("चालक के अंदर स्थिर वैद्युत अवस्था में विद्युत क्षेत्र कितना होता है?",["शून्य","अनंत","एक","अधिकतम"],0),
+("विद्युत क्षेत्र की तीव्रता का सूत्र क्या है?",["E=F/q","E=Fq","E=q/F","E=Fr"],0),
+("बिंदु आवेश के कारण विद्युत क्षेत्र किसके समानुपाती है?",["r²","r","1/r²","1/r"],2),
+("यदि दूरी दोगुनी हो जाए तो कूलॉम बल कितना होगा?",["दोगुना","आधा","एक-चौथाई","चार गुना"],2),
+("यदि दूरी आधी हो जाए तो कूलॉम बल कितना होगा?",["आधा","दोगुना","चार गुना","एक-चौथाई"],2),
+("विद्युत क्षेत्र रेखाओं की सघनता क्या बताती है?",["आवेश का रंग","क्षेत्र की तीव्रता","तापमान","द्रव्यमान"],1),
+("पृष्ठीय आवेश घनत्व का SI मात्रक क्या है?",["C/m²","C/m","C m","N/C"],0),
+("रेखीय आवेश घनत्व का SI मात्रक क्या है?",["C/m","C/m²","C/m³","N/C"],0),
+("आयतन आवेश घनत्व का SI मात्रक क्या है?",["C/m","C/m²","C/m³","C m"],2),
+("अनंत लंबी सीधी आवेशित तार के विद्युत क्षेत्र का सूत्र क्या है?",["λ/(2πε₀r)","q/(4πε₀r²)","σ/ε₀","λr"],0),
+("अनंत समतल आवेशित चादर के विद्युत क्षेत्र का सूत्र क्या है?",["σ/(2ε₀)","σ/ε₀","2σε₀","σr"],0),
+("एकसमान आवेशित गोलाकार खोल के अंदर विद्युत क्षेत्र कितना होता है?",["शून्य","अनंत","अधिकतम","स्थिर गैर-शून्य"],0),
+("गोलाकार खोल के बाहर विद्युत क्षेत्र किसके समान होता है?",["केंद्र पर रखे कुल आवेश के क्षेत्र के","शून्य","अनंत","आवेश के वर्ग के"],0),
+("निर्वात की विद्युतशीलता को किससे दर्शाते हैं?",["μ₀","ε₀","λ","σ"],1),
+("विद्युत क्षेत्र एक कैसी राशि है?",["अदिश","सदिश","दोनों","इनमें से कोई नहीं"],1),
+("विद्युत बल किस प्रकार का बल है?",["संपर्क बल","असंपर्क बल","घर्षण बल","पेशीय बल"],1),
+("किसी आवेश पर विद्युत बल का सूत्र क्या है?",["F=qE","F=E/q","F=q/E","F=E+q"],0),
+("दो बिंदु आवेशों के बीच बल किस पर निर्भर करता है?",["आवेशों और दूरी पर","केवल रंग पर","केवल तापमान पर","केवल द्रव्यमान पर"],0),
+("धनात्मक परीक्षण आवेश पर बल की दिशा किसके समान होती है?",["विद्युत क्षेत्र","विद्युत क्षेत्र के विपरीत","हमेशा नीचे","हमेशा ऊपर"],0),
+("ऋणात्मक परीक्षण आवेश पर बल की दिशा विद्युत क्षेत्र से कैसी होती है?",["समान","विपरीत","लंबवत","शून्य"],1),
+("विद्युत द्विध्रुव का कुल आवेश कितना होता है?",["धनात्मक","ऋणात्मक","शून्य","अनंत"],2),
+("एकसमान विद्युत क्षेत्र में द्विध्रुव पर बलाघूर्ण का सूत्र क्या है?",["τ=pE sinθ","τ=pE cosθ","τ=p/E","τ=E/p"],0),
+("जब द्विध्रुव क्षेत्र के समानांतर हो तो बलाघूर्ण कितना होता है?",["अधिकतम","शून्य","अनंत","आधा"],1),
+("जब द्विध्रुव क्षेत्र के लंबवत हो तो बलाघूर्ण कैसा होता है?",["शून्य","अधिकतम","आधा","अनंत"],1),
+("विद्युत क्षेत्र रेखाएँ कैसी हो सकती हैं?",["केवल सीधी","सीधी या वक्र","केवल वृत्ताकार","केवल बंद"],1),
+("विद्युत फ्लक्स एक कैसी राशि है?",["सदिश","अदिश","दोनों","इनमें से कोई नहीं"],1),
+("एक बंद पृष्ठ के भीतर कुल आवेश शून्य हो तो कुल विद्युत फ्लक्स कितना होगा?",["शून्य","अनंत","अधिकतम","ऋणात्मक हमेशा"],0),
+("दो समान धन आवेशों के मध्य बिंदु पर परिणामी विद्युत क्षेत्र कितना होगा?",["शून्य","दोगुना","अनंत","एक आवेश के क्षेत्र के बराबर"],0)
+]
+import json, os
+data = json.dumps(questions, ensure_ascii=False)
+html = r'''<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Physics Chapter 1 MCQ Test</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f6fb;color:#172033;margin:0;padding:16px}
+.container{max-width:850px;margin:auto;background:white;padding:22px;border-radius:16px;box-shadow:0 4px 20px #0001}
+h1{font-size:24px;margin:0 0 8px}.sub{color:#5b6475;margin-bottom:18px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold}
+.progress{height:9px;background:#e5e7eb;border-radius:10px;overflow:hidden;margin:12px 0 22px}.bar{height:100%;width:0;background:#16a34a;transition:.2s}
+.question{padding:16px 0;border-bottom:1px solid #e5e7eb}.question h3{font-size:17px;margin:0 0 12px}
+.option{display:block;padding:11px 12px;border:1px solid #d7dce5;border-radius:9px;margin:8px 0;cursor:pointer}
+.option:hover{background:#f5f8ff}.option input{margin-right:8px}
+.correct{background:#dcfce7;border-color:#16a34a}.wrong{background:#fee2e2;border-color:#dc2626}
+button{border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+#submit{background:#2563eb;color:white;width:100%;margin-top:20px}#restart{background:#e5e7eb;margin-top:12px}
+#result{display:none;margin-top:20px;padding:18px;border-radius:12px;background:#eff6ff;text-align:center}
+.small{font-size:13px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>कक्षा 12 भौतिकी — अध्याय 1</h1>
+<div class="sub">विद्युत आवेश तथा क्षेत्र | 50 Objective Questions</div>
+<div class="top"><span id="count">हल किए: 0/50</span><span>कुल अंक: 50</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<form id="quiz"></form>
+<button id="submit" type="button">टेस्ट जमा करें</button>
+<div id="result"></div>
+</div>
+<script>
+const questions = QUESTIONS_DATA;
+const quiz=document.getElementById('quiz');
+const count=document.getElementById('count');
+const bar=document.getElementById('bar');
+let submitted=false;
+questions.forEach((q,i)=>{
+ const section=document.createElement('section');section.className='question';
+ const h=document.createElement('h3');h.textContent=`प्रश्न ${i+1}. ${q[0]}`;section.appendChild(h);
+ q[1].forEach((option,j)=>{
+  const label=document.createElement('label');label.className='option';label.dataset.index=j;
+  const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=j;
+  input.addEventListener('change',updateProgress);
+  label.append(input,document.createTextNode(String.fromCharCode(65+j)+'. '+option));
+  section.appendChild(label);
+ });quiz.appendChild(section);
+});
+function updateProgress(){
+ let answered=questions.filter((q,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;
+ count.textContent=`हल किए: ${answered}/50`;bar.style.width=(answered/50*100)+'%';
+}
+document.getElementById('submit').addEventListener('click',()=>{
+ if(submitted)return;
+ const answered=questions.filter((q,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;
+ if(answered!==50 && !confirm(`आपने ${answered}/50 प्रश्न हल किए हैं। क्या फिर भी जमा करना चाहते हैं?`))return;
+ let score=0;
+ questions.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+  const labels=document.querySelectorAll(`.question:nth-child(${i+1}) .option`);
+  labels.forEach((label,j)=>{
+   label.querySelector('input').disabled=true;
+   if(j===q[2])label.classList.add('correct');
+   if(chosen && j===Number(chosen.value) && j!==q[2])label.classList.add('wrong');
+  });
+  if(chosen && Number(chosen.value)===q[2])score++;
+ });
+ submitted=true;
+ const result=document.getElementById('result');result.style.display='block';
+ result.innerHTML=`<h2>आपका रिजल्ट</h2><h1>${score}/50</h1><p>प्रतिशत: ${Math.round(score/50*100)}%</p><p>${score>=40?'बहुत अच्छा! ऐसे ही अभ्यास जारी रखें।':score>=25?'अच्छा प्रयास! गलत प्रश्नों को दोहराएँ।':'अभ्यास जारी रखें और फिर से टेस्ट दें।'}</p><button id="restart">दोबारा टेस्ट दें</button>`;
+ document.getElementById('restart').addEventListener('click',()=>location.reload());
+ document.getElementById('submit').disabled=true;
+ document.getElementById('submit').textContent='टेस्ट जमा हो चुका है';
+ result.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>'''.replace("QUESTIONS_DATA", data)
+path="/mnt/data/physics_chapter1_test.html"
+with open(path,"w",encoding="utf-8") as f: f.write(html)
+print(path)
+
     ],
     "अध्याय 2: स्थिर वैद्युत विभव तथा धारिता": [
       { q: "विद्युत विभव का SI मात्रक क्या है?", opts: ["जूल", "वोल्ट", "वाट", "फैराड"], ans: 1 },

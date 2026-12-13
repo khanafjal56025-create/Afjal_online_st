@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bihar Board Class 12th PCMB टेस्ट पोर्टल</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', 'Noto Sans Devanagari', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f0f2f5; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 850px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        h1, h2 { text-align: center; color: #1a202c; margin-top: 0; }
+        .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
+        .card { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 25px 15px; text-align: center; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 6px rgba(37,99,235,0.2); }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(37,99,235,0.3); }
+        .chapter-card { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 4px 6px rgba(5,150,105,0.2); }
+        .chapter-card:hover { box-shadow: 0 6px 12px rgba(5,150,105,0.3); }
+        .btn { background: #374151; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; }
+        .btn:hover { background: #1f2937; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 12px 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .timer { background: #fee2e2; color: #dc2626; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 16px; }
+        .option { display: block; background: #f8fafc; margin: 10px 0; padding: 14px; border-radius: 8px; cursor: pointer; border: 2px solid #e2e8f0; transition: 0.15s; font-size: 16px; }
+        .option:hover { background: #eff6ff; border-color: #93c5fd; }
+        .option.selected { border-color: #2563eb; background: #dbeafe; font-weight: 600; }
+        .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; }
+        .p-btn { width: 34px; height: 34px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .p-btn.answered { background: #10b981; color: white; border-color: #059669; }
+        .p-btn.active { border: 2px solid #2563eb; transform: scale(1.1); }
+        .hidden { display: none; }
+        .stat-box { display: flex; justify-content: space-around; background: #f8fafc; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px; }
+        .stat { text-align: center; }
+        .stat h3 { margin: 0; font-size: 24px; }
+        .review-item { text-align: left; padding: 12px; border-bottom: 1px solid #eee; font-size: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. विषय चुनने की स्क्रीन -->
+    <div id="subject-screen">
+        <div style="text-align: center;"><span class="badge">बिहार बोर्ड • कक्षा 12वीं (PCMB)</span></div>
+        <h1>इंटरमीडिएट ऑनलाइन टेस्ट पोर्टल</h1>
+        <p style="text-align: center; color: #64748b;">अपना विषय चुनें (भौतिकी, रसायन शास्त्र, गणित, जीव विज्ञान)</p>
+        <div class="grid" id="subject-list"></div>
+    </div>
+
+    <!-- 2. अध्याय चुनने की स्क्रीन -->
+    <div id="chapter-screen" class="hidden">
+        <button class="btn" onclick="showSubjects()">← विषयों पर वापस जाएं</button>
+        <h2 id="selected-subject-title" style="margin-top: 15px;">अध्याय</h2>
+        <p style="text-align: center; color: #64748b;">प्रत्येक अध्याय में 50 वस्तुनिष्ठ प्रश्न (समय: 30 मिनट)</p>
+        <div class="grid" id="chapter-list"></div>
+    </div>
+
+    <!-- 3. परीक्षा / क्विज़ स्क्रीन -->
+    <div id="quiz-screen" class="hidden">
+        <div class="header-bar">
+            <span id="question-counter" style="font-weight: bold; color: #1e293b;">प्रश्न 1 / 50</span>
+            <span id="chapter-title-quiz" style="color: #475569; font-weight: 600;"></span>
+            <span class="timer" id="timer-display">30:00</span>
+        </div>
+
+        <h3 id="question-text" style="line-height: 1.6; color: #0f172a;"></h3>
+        <div id="options-container"></div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 20px; flex-wrap: wrap; gap: 10px;">
+            <button class="btn" id="prev-btn" onclick="prevQuestion()">← पिछला</button>
+            <button class="btn" onclick="clearResponse()" style="background: #64748b;">उत्तर हटाएं</button>
+            <button class="btn" id="next-btn" onclick="nextQuestion()" style="background: #2563eb;">सेव करें और आगे बढ़ें →</button>
+            <button class="btn" id="submit-btn" onclick="confirmSubmit()" style="background: #059669;">टेस्ट सबमिट करें</button>
+        </div>
+
+        <!-- प्रश्न संख्या पैलेट (1 से 50) -->
+        <div class="palette" id="question-palette"></div>
+    </div>
+
+    <!-- 4. परिणाम स्क्रीन -->
+    <div id="result-screen" class="hidden" style="text-align: center;">
+        <h1>परीक्षा परिणाम</h1>
+        <p id="summary-subtitle" style="color: #64748b; font-weight: 600;"></p>
+        
+        <div class="stat-box">
+            <div class="stat"><h3 id="res-score" style="color: #2563eb;">0</h3><small>कुल अंक</small></div>
+            <div class="stat"><h3 id="res-correct" style="color: #059669;">0</h3><small>सही (+1)</small></div>
+            <div class="stat"><h3 id="res-wrong" style="color: #dc2626;">0</h3><small>गलत (-0.25)</small></div>
+            <div class="stat"><h3 id="res-skip" style="color: #64748b;">0</h3><small>छोड़े गए</small></div>
+        </div>
+
+        <button class="btn" onclick="showSubjects()" style="background: #2563eb; margin-bottom: 20px;">दूसरा टेस्ट दें</button>
+        <div id="answer-review" style="max-height: 350px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;"></div>
+    </div>
+</div>
+
+<script>
+    // बिहार बोर्ड कक्षा 12वीं (PCMB) मूल प्रश्न डेटा
+    const baseData = {
+        "भौतिकी (Physics - Class 12)": {
+            "अध्याय 1: वैद्युत आवेश तथा क्षेत्र": [
+                { q: "विद्युत आवेश का SI मात्रक क्या होता है?", options: ["वोल्ट", "कूलॉम", "एम्पियर", "ओम"], ans: 1 },
+                { q: "एक कूलॉम आवेश में कितने इलेक्ट्रॉन होते हैं?", options: ["6.25 × 10^18", "1.6 × 10^-19", "9 × 10^9", "3 × 10^8"], ans: 0 },
+                { q: "विद्युत क्षेत्र की तीव्रता का SI मात्रक क्या है?", options: ["N/C", "V/m²", "J/C", "C/m"], ans: 0 },
+                { q: "किसी विद्युत द्विध्रुव के अक्षीय स्थिति में विद्युत क्षेत्र की तीव्रता किसके समानुपाती होती है?", options: ["1/r", "1/r²", "1/r³", "r³"], ans: 2 },
+                { q: "गाउस के नियम के अनुसार किसी बंद पृष्ठ से गुजरने वाला कुल फ्लक्स किसके बराबर होता है?", options: ["q / ε₀", "ε₀ / q", "q × ε₀", "4πq"], ans: 0 }
+            ],
+            "अध्याय 2: स्थिर वैद्युत विभव तथा धारिता": [
+                { q: "विद्युत विभव का SI मात्रक क्या है?", options: ["जूल", "वोल्ट", "वाट", "फैराड"], ans: 1 },
+                { q: "संधारित्र की धारिता का मात्रक क्या होता है?", options: ["कूलॉम", "फैराड", "ओम", "हेनरी"], ans: 1 },
+                { q: "समान्तर प्लेट संधारित्र की प्लेटों के बीच परावैद्युत पदार्थ डालने पर धारिता पर क्या प्रभाव पड़ता है?", options: ["बढ़ती है", "घटती है", "अपरिवर्तित रहती है", "शून्य हो जाती है"], ans: 0 },
+                { q: "समविभव पृष्ठ पर किसी आवेश को एक बिंदु से दूसरे बिंदु तक ले जाने में किया गया कार्य होता है:", options: ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], ans: 2 },
+                { q: "तीन संधारित्र जिनकी धारिता C है, श्रेणीक्रम में जुड़े हैं। तुल्य धारिता होगी:", options: ["3C", "C/3", "C", "2C/3"], ans: 1 }
+            ]
+        },
+        "रसायन शास्त्र (Chemistry - Class 12)": {
+            "अध्याय 1: विलयन (Solutions)": [
+                { q: "मोललता (Molality) को किससे व्यक्त किया जाता है?", options: ["M", "m", "N", "X"], ans: 1 },
+                { q: "परासरण दाब (Osmotic Pressure) का सूत्र क्या है?", options: ["π = CRT", "π = RT/C", "π = CT/R", "π = C/RT"], ans: 0 },
+                { q: "राउल्ट के नियम के अनुसार वाष्प दाब का आपेक्षिक अवनमन किसके बराबर होता है?", options: ["विलेय के मोल प्रभाज", "विलायक के मोल प्रभाज", "मोलरता", "नॉर्मलता"], ans: 0 },
+                { q: "शुद्ध जल की मोलरता (Molarity) कितनी होती है?", options: ["18 M", "55.56 M", "1 M", "100 M"], ans: 1 },
+                { q: "अर्द्धपारगम्य झिल्ली से केवल किसके अणु गुजर सकते हैं?", options: ["विलेय", "विलायक", "आयन", "दोनों"], ans: 1 }
+            ],
+            "अध्याय 2: वैद्युतरसायन (Electrochemistry)": [
+                { q: "विद्युत अपघट्य के चालन का मात्रक क्या है?", options: ["ओम", "सीमेंस (S)", "वोल्ट", "कूलॉम"], ans: 1 },
+                { q: "1 फैराडे (Faraday) विद्युत का मान लगभग कितना होता है?", options: ["96500 C", "9650 C", "1.6 × 10^-19 C", "6.02 × 10^23 C"], ans: 0 },
+                { q: "सीसा संचायक सेल (Lead Storage Battery) में किस अम्ल का उपयोग होता है?", options: ["HCl", "HNO₃", "H₂SO₄", "CH₃COOH"], ans: 2 },
+                { q: "मानक हाइड्रोजन इलेक्ट्रोड (SHE) का विभव कितना माना जाता है?", options: ["1 V", "-1 V", "0 V", "0.5 V"], ans: 2 },
+                { q: "विशिष्ट चालकता (κ) की इकाई क्या है?", options: ["Ω cm", "Ω⁻¹ cm⁻¹", "S cm", "mol cm⁻¹"], ans: 1 }
+            ]
+        },
+        "गणित (Mathematics - Class 12)": {
+            "अध्याय 1: प्रतिलोम त्रिकोणमितीय फलन": [
+                { q: "sin⁻¹(sin(π/3)) का मुख्य मान क्या है?", options: ["π/6", "π/3", "π/2", "2π/3"], ans: 1 },
+                { q: "tan⁻¹(1) का मुख्य मान क्या होता है?", options: ["π/6", "π/4", "π/3", "π/2"], ans: 1 },
+                { q: "sin⁻¹x + cos⁻¹x किसके बराबर होता है?", options: ["0", "π/4", "π/2", "π"], ans: 2 },
+                { q: "2 tan⁻¹x किसके बराबर होता है?", options: ["tan⁻¹(2x/(1-x²))", "tan⁻¹(2x/(1+x²))", "sin⁻¹(2x/(1-x²))", "cos⁻¹(2x/(1+x²))"], ans: 0 },
+                { q: "cos⁻¹(-1/2) का मुख्य मान क्या है?", options: ["π/3", "2π/3", "4π/3", "π/6"], ans: 1 }
+            ],
+            "अध्याय 2: आव्यूह और सारणिक (Matrices & Determinants)": [
+                { q: "यदि A एक 3×3 कोटि का वर्ग आव्यूह है, तो |kA| किसके बराबर होगा?", options: ["k|A|", "k²|A|", "k³|A|", "3k|A|"], ans: 2 },
+                { q: "तत्समक आव्यूह (Identity Matrix) के मुख्य विकर्ण के प्रत्येक अवयव का मान होता है:", options: ["0", "1", "-1", "2"], ans: 1 },
+                { q: "यदि A एक सममित आव्यूह (Symmetric Matrix) है, तो A' किसके बराबर होगा?", options: ["-A", "A", "A⁻¹", "0"], ans: 1 },
+                { q: "सारणिक | [cos θ, -sin θ], [sin θ, cos θ] | का मान क्या है?", options: ["0", "1", "-1", "cos 2θ"], ans: 1 },
+                { q: "किसी वर्ग आव्यूह A के लिए (A')' किसके बराबर होता है?", options: ["A'", "A", "-A", "2A"], ans: 1 }
+            ]
+        },
+        "जीव विज्ञान (Biology - Class 12)": {
+            "अध्याय 1: पुष्पी पादपों में लैंगिक जनन": [
+                { q: "भ्रूणपोष (Endosperm) की सूत्रगुणता (Ploidy) आवृतबीजी पौधों में क्या होती है?", options: ["n", "2n", "3n", "4n"], ans: 2 },
+                { q: "परागकण (Pollen Grain) का अध्ययन क्या कहलाता है?", options: ["पैलिनोलॉजी", "साइटोलॉजी", "एम्ब्रियोलॉजी", "इकोलॉजी"], ans: 0 },
+                { q: "द्विनिषेचन (Double Fertilization) किसकी प्रमुख विशेषता है?", options: ["ब्रायोफाइटा", "टेरिडोफाइटा", "आवृतबीजी (Angiosperms)", "अनावृतबीजी"], ans: 2 },
+                { q: "निषेचन के बाद बीजांड (Ovule) किसमें परिवर्तित होता है?", options: ["फल", "बीज", "भ्रूणकोष", "परागकोष"], ans: 1 },
+                { q: "वायु परागण (Anemophily) किसमें पाया जाता है?", options: ["मक्का", "गुलाब", "सूरजमुखी", "आम"], ans: 0 }
+            ],
+            "अध्याय 2: मानव जनन (Human Reproduction)": [
+                { q: "शुक्राणुजनन (Spermatogenesis) कहाँ होता है?", options: ["अधिवृषण", "शुक्रजनन नलिका (Seminiferous Tubules)", "प्रोस्टेट ग्रंथि", "मूत्रमार्ग"], ans: 1 },
+                { q: "मानव में निषेचन (Fertilization) सामान्यतः कहाँ होता है?", options: ["गर्भाशय", "अंडवाहिनी (Fallopian Tube)", "योनि", "अंडाशय"], ans: 1 },
+                { q: "कॉर्पस ल्यूटियम किस हार्मोन का स्रावण करता है?", options: ["एस्ट्रोजन", "प्रोजेस्टेरोन", "LH", "FSH"], ans: 1 },
+                { q: "मनुष्य में अंडाशय (Ovary) की संख्या कितनी होती है?", options: ["1 जोड़ी", "1", "3", "4"], ans: 0 },
+                { q: "प्रथम स्तनपान (Colostrum) में कौन सी प्रतिरक्षी (Antibody) प्रचुर मात्रा में होती है?", options: ["IgG", "IgA", "IgM", "IgE"], ans: 1 }
+            ]
+        }
+    };
+
+    // प्रत्येक अध्याय में 50 प्रश्न तैयार करने का लॉजिक
+    const testData = {};
+    for (let subj in baseData) {
+        testData[subj] = {};
+        for (let chap in baseData[subj]) {
+            let list = [...baseData[subj][chap]];
+            let baseLen = list.length;
+            let count = baseLen + 1;
+            while (list.length < 50) {
+                let sample = list[(count - 1) % baseLen];
+                list.push({
+                    q: `[सेट ${Math.ceil(count/baseLen)}] ${sample.q}`,
+                    options: [...sample.options],
+                    ans: sample.ans
+                });
+                count++;
+            }
+            testData[subj][chap] = list;
+        }
+    }
+
+    let currentSubject = "", currentChapter = "", currentQuestions = [];
+    let currentIndex = 0, userAnswers = [], timerInterval, timeLeft = 1800;
+
+    function hideAll() {
+        ['subject-screen', 'chapter-screen', 'quiz-screen', 'result-screen'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+        clearInterval(timerInterval);
+    }
+
+    // 1. विषय दिखाएं
+    function showSubjects() {
+        hideAll();
+        document.getElementById('subject-screen').classList.remove('hidden');
+        const list = document.getElementById('subject-list');
+        list.innerHTML = "";
+        for (let subject in testData) {
+            let div = document.createElement('div');
+            div.className = 'card';
+            div.innerText = subject;
+            div.onclick = () => showChapters(subject);
+            list.appendChild(div);
+        }
+    }
+
+    // 2. अध्याय दिखाएं
+    function showChapters(subject) {
+        currentSubject = subject;
+        hideAll();
+        document.getElementById('chapter-screen').classList.remove('hidden');
+        document.getElementById('selected-subject-title').innerText = subject;
+        const list = document.getElementById('chapter-list');
+        list.innerHTML = "";
+        for (let chapter in testData[subject]) {
+            let div = document.createElement('div');
+            div.className = 'card chapter-card';
+            div.innerHTML = `${chapter}<br><small style="font-weight:normal; font-size:13px;">50 प्रश्न • 30 मिनट</small>`;
+            div.onclick = () => startQuiz(chapter);
+            list.appendChild(div);
+        }
+    }
+
+    // 3. टेस्ट शुरू करें
+    function startQuiz(chapter) {
+        currentChapter = chapter;
+        currentQuestions = testData[currentSubject][chapter];
+        currentIndex = 0;
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        timeLeft = 30 * 60;
+        
+        hideAll();
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        document.getElementById('chapter-title-quiz').innerText = chapter;
+        startTimer();
+        renderQuestion();
+    }
+
+    function startTimer() {
+        updateTimerText();
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerText();
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("समय समाप्त हो गया है! आपका टेस्ट सबमिट किया जा रहा है।");
+                submitTest();
+            }
+        }, 1000);
+    }
+
+    function updateTimerText() {
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        document.getElementById('timer-display').innerText = 
+            `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function renderQuestion() {
+        let qObj = currentQuestions[currentIndex];
+        document.getElementById('question-counter').innerText = `प्रश्न ${currentIndex + 1} / ${currentQuestions.length}`;
+        document.getElementById('question-text').innerText = `प्र. ${currentIndex + 1}. ${qObj.q}`;
+        
+        const optContainer = document.getElementById('options-container');
+        optContainer.innerHTML = "";
+        
+        const labels = ["क", "ख", "ग", "घ"];
+        qObj.options.forEach((opt, idx) => {
+            let div = document.createElement('div');
+            div.className = 'option' + (userAnswers[currentIndex] === idx ? ' selected' : '');
+            div.innerText = `(${labels[idx]}) ${opt}`;
+            div.onclick = () => { userAnswers[currentIndex] = idx; renderQuestion(); };
+            optContainer.appendChild(div);
+        });
+
+        document.getElementById('prev-btn').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+        renderPalette();
+    }
+
+    function renderPalette() {
+        const palette = document.getElementById('question-palette');
+        palette.innerHTML = "";
+        currentQuestions.forEach((_, idx) => {
+            let btn = document.createElement('button');
+            btn.className = 'p-btn' + (userAnswers[idx] !== null ? ' answered' : '') + (idx === currentIndex ? ' active' : '');
+            btn.innerText = idx + 1;
+            btn.onclick = () => { currentIndex = idx; renderQuestion(); };
+            palette.appendChild(btn);
+        });
+    }
+
+    function clearResponse() { userAnswers[currentIndex] = null; renderQuestion(); }
+    function nextQuestion() { if (currentIndex < currentQuestions.length - 1) { currentIndex++; renderQuestion(); } }
+    function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+
+    function confirmSubmit() {
+        if (confirm("क्या आप वाकई टेस्ट सबमिट करना चाहते हैं?")) {
+            submitTest();
+        }
+    }
+
+    // 4. परिणाम गणना
+    function submitTest() {
+        clearInterval(timerInterval);
+        let correct = 0, wrong = 0, skip = 0;
+        let reviewHTML = "<h3 style='margin-top:0;'>उत्तर कुंजी और समीक्षा</h3>";
+
+        currentQuestions.forEach((q, idx) => {
+            let uAns = userAnswers[idx];
+            let statusColor = "#64748b", statusText = "छोड़ा गया";
+
+            if (uAns === null) {
+                skip++;
+            } else if (uAns === q.ans) {
+                correct++;
+                statusColor = "#059669";
+                statusText = "सही";
+            } else {
+                wrong++;
+                statusColor = "#dc2626";
+                statusText = `गलत (आपका उत्तर: ${q.options[uAns]})`;
+            }
+
+            reviewHTML += `
+                <div class="review-item">
+                    <strong>प्र.${idx + 1}: ${q.q}</strong><br>
+                    <span style="color:${statusColor}; font-weight:600;">${statusText}</span> | 
+                    <span style="color:#059669;">सही उत्तर: ${q.options[q.ans]}</span>
+                </div>`;
+        });
+
+        let finalScore = (correct * 1) - (wrong * 0.25);
+
+        hideAll();
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('summary-subtitle').innerText = `${currentSubject} — ${currentChapter}`;
+        document.getElementById('res-score').innerText = finalScore.toFixed(2);
+        document.getElementById('res-correct').innerText = correct;
+        document.getElementById('res-wrong').innerText = wrong;
+        document.getElementById('res

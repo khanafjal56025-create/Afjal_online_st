@@ -1,656 +1,350 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bihar Board Class 12th PCMB टेस्ट पोर्टल</title>
-    <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', 'Noto Sans Devanagari', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f0f2f5; margin: 0; padding: 15px; color: #333; }
-        .container { max-width: 850px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
-        h1, h2 { text-align: center; color: #1a202c; margin-top: 0; }
-        .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
-        .card { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 25px 15px; text-align: center; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 6px rgba(37,99,235,0.2); }
-        .card:hover { transform: translateY(-3px); }
-        .chapter-card { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 4px 6px rgba(5,150,105,0.2); }
-        .btn { background: #374151; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; }
-        .btn:hover { background: #1f2937; }
-        .header-bar { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 12px 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-        .timer { background: #fee2e2; color: #dc2626; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 16px; }
-        .option { display: block; background: #f8fafc; margin: 10px 0; padding: 14px; border-radius: 8px; cursor: pointer; border: 2px solid #e2e8f0; font-size: 16px; }
-        .option.selected { border-color: #2563eb; background: #dbeafe; font-weight: 600; }
-        .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; }
-        .p-btn { width: 34px; height: 34px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; }
-        .p-btn.answered { background: #10b981; color: white; border-color: #059669; }
-        .p-btn.active { border: 2px solid #2563eb; }
-        .hidden { display: none; }
-        .stat-box { display: flex; justify-content: space-around; background: #f8fafc; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px; }
-        .stat { text-align: center; }
-        .stat h3 { margin: 0; font-size: 24px; }
-        .review-item { text-align: left; padding: 12px; border-bottom: 1px solid #eee; font-size: 15px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bihar Board Class 12th PCMB Test Portal</title>
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #f0f2f5; margin: 0; padding: 15px; color: #222; }
+.box { max-width: 850px; margin: auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+h1, h2 { text-align: center; margin-top: 0; }
+.sub { text-align: center; color: #555; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 20px; }
+.card { background: #1d4ed8; color: #fff; padding: 22px 14px; text-align: center; border-radius: 10px; cursor: pointer; font-size: 17px; font-weight: bold; }
+.card:hover { background: #1e40af; }
+.chap-card { background: #047857; }
+.chap-card:hover { background: #065f46; }
+.btn { background: #374151; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
+.btn:hover { background: #111827; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb; margin-bottom: 18px; }
+.timer { background: #fee2e2; color: #b91c1c; padding: 6px 12px; border-radius: 6px; font-weight: bold; }
+.opt { display: block; background: #f9fafb; border: 2px solid #e5e7eb; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer; font-size: 16px; }
+.opt.active-opt { border-color: #1d4ed8; background: #dbeafe; font-weight: bold; }
+.controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #e5e7eb; }
+.pbtn { width: 34px; height: 34px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.pbtn.done { background: #10b981; color: #fff; border-color: #059669; }
+.pbtn.curr { outline: 2px solid #1d4ed8; }
+.hidden { display: none; }
+.stats { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 12px; background: #f8fafc; padding: 16px; border-radius: 8px; margin: 18px 0; text-align: center; }
+.rev-item { text-align: left; padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+</style>
 </head>
 <body>
+<div class="box">
+  <div id="scr-subject">
+    <p class="sub"><b>बिहार बोर्ड • कक्षा 12वीं (PCMB)</b></p>
+    <h1>इंटरमीडिएट ऑनलाइन टेस्ट पोर्टल</h1>
+    <p class="sub">अपना विषय चुनें (भौतिकी, रसायन शास्त्र, गणित, जीव विज्ञान)</p>
+    <div class="grid" id="list-subject"></div>
+  </div>
 
-<div class="container">
-    <div id="subject-screen">
-        <div style="text-align: center;"><span class="badge">बिहार बोर्ड • कक्षा 12वीं (PCMB)</span></div>
-        <h1>इंटरमीडिएट ऑनलाइन टेस्ट पोर्टल</h1>
-        <p style="text-align: center; color: #64748b;">अपना विषय चुनें (भौतिकी, रसायन शास्त्र, गणित, जीव विज्ञान)</p>
-        <div class="grid" id="subject-list"></div>
+  <div id="scr-chapter" class="hidden">
+    <button class="btn" id="btn-back-sub">← विषयों पर वापस जाएं</button>
+    <h2 id="title-subject" style="margin-top:14px;"></h2>
+    <p class="sub">प्रत्येक अध्याय में 50 प्रश्न (समय: 30 मिनट)</p>
+    <div class="grid" id="list-chapter"></div>
+  </div>
+
+  <div id="scr-quiz" class="hidden">
+    <div class="top-bar">
+      <span id="q-num"><b>प्रश्न 1 / 50</b></span>
+      <span id="q-chap"></span>
+      <span class="timer" id="q-timer">30:00</span>
     </div>
-
-    <div id="chapter-screen" class="hidden">
-        <button class="btn" id="back-to-subjects-btn">← विषयों पर वापस जाएं</button>
-        <h2 id="selected-subject-title" style="margin-top: 15px;">अध्याय</h2>
-        <p style="text-align: center; color: #64748b;">प्रत्येक अध्याय में 50 वस्तुनिष्ठ प्रश्न (समय: 30 मिनट)</p>
-        <div class="grid" id="chapter-list"></div>
+    <h3 id="q-text"></h3>
+    <div id="q-opts"></div>
+    <div class="controls">
+      <button class="btn" id="btn-prev">← पिछला</button>
+      <button class="btn" id="btn-clear" style="background:#6b7280;">उत्तर हटाएं</button>
+      <button class="btn" id="btn-next" style="background:#1d4ed8;">आगे बढ़ें →</button>
+      <button class="btn" id="btn-submit" style="background:#047857;">टेस्ट सबमिट करें</button>
     </div>
+    <div class="palette" id="q-palette"></div>
+  </div>
 
-    <div id="quiz-screen" class="hidden">
-        <div class="header-bar">
-            <span id="question-counter" style="font-weight: bold; color: #1e293b;">प्रश्न 1 / 50</span>
-            <span id="chapter-title-quiz" style="color: #475569; font-weight: 600;"></span>
-            <span class="timer" id="timer-display">30:00</span>
-        </div>
-
-        <h3 id="question-text" style="line-height: 1.6; color: #0f172a;"></h3>
-        <div id="options-container"></div>
-
-        <div style="display: flex; justify-content: space-between; margin-top: 20px; flex-wrap: wrap; gap: 10px;">
-            <button class="btn" id="prev-btn">← पिछला</button>
-            <button class="btn" id="clear-btn" style="background: #64748b;">उत्तर हटाएं</button>
-            <button class="btn" id="next-btn" style="background: #2563eb;">सेव करें और आगे बढ़ें →</button>
-            <button class="btn" id="submit-btn" style="background: #059669;">टेस्ट सबमिट करें</button>
-        </div>
-
-        <div class="palette" id="question-palette"></div>
+  <div id="scr-result" class="hidden" style="text-align:center;">
+    <h1>परीक्षा परिणाम</h1>
+    <p class="sub" id="res-sub"></p>
+    <div class="stats">
+      <div><h2 id="res-score" style="color:#1d4ed8;">0</h2><small>कुल अंक</small></div>
+      <div><h2 id="res-right" style="color:#047857;">0</h2><small>सही (+1)</small></div>
+      <div><h2 id="res-wrong" style="color:#b91c1c;">0</h2><small>गलत (-0.25)</small></div>
+      <div><h2 id="res-skip" style="color:#4b5563;">0</h2><small>छोड़े गए</small></div>
     </div>
-
-    <div id="result-screen" class="hidden" style="text-align: center;">
-        <h1>परीक्षा परिणाम</h1>
-        <p id="summary-subtitle" style="color: #64748b; font-weight: 600;"></p>
-        <div class="stat-box">
-            <div class="stat"><h3 id="res-score" style="color: #2563eb;">0</h3><small>कुल अंक</small></div>
-            <div class="stat"><h3 id="res-correct" style="color: #059669;">0</h3><small>सही (+1)</small></div>
-            <div class="stat"><h3 id="res-wrong" style="color: #dc2626;">0</h3><small>गलत (-0.25)</small></div>
-            <div class="stat"><h3 id="res-skip" style="color: #64748b;">0</h3><small>छोड़े गए</small></div>
-        </div>
-        <button class="btn" id="restart-btn" style="background: #2563eb; margin-bottom: 20px;">दूसरा टेस्ट दें</button>
-        <div id="answer-review" style="max-height: 350px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;"></div>
-    </div>
+    <button class="btn" id="btn-home" style="background:#1d4ed8; margin-bottom:16px;">दूसरा टेस्ट दें</button>
+    <div id="res-review" style="max-height:340px; overflow-y:auto; border:1px solid #e5e7eb; border-radius:8px; padding:10px;"></div>
+  </div>
 </div>
 
 <script>
-(function() {
-    const baseData = {
-        "भौतिकी (Physics)": {
-            "अध्याय 1: वैद्युत आवेश तथा क्षेत्र": [
-                { q: "विद्युत आवेश का SI मात्रक क्या होता है?", options: ["वोल्ट", "कूलॉम", "एम्पियर", "ओम"], ans: 1 },
-                { q: "एक कूलॉम आवेश में कितने इलेक्ट्रॉन होते हैं?", options: ["6.25 x 10^18", "1.6 x 10^-19", "9 x 10^9", "3 x 10^8"], ans: 0 },
-                { q: "विद्युत क्षेत्र की तीव्रता का SI मात्रक क्या है?", options: ["N/C", "V/m^2", "J/C", "C/m"], ans: 0 }
-            ],
-            "अध्याय 2: स्थिर वैद्युत विभव तथा धारिता": [
-                { q: "विद्युत विभव का SI मात्रक क्या है?", options: ["जूल", "वोल्ट", "वाट", "फैराड"], ans: 1 },
-                { q: "संधारित्र की धारिता का मात्रक क्या होता है?", options: ["कूलॉम", "फैराड", "ओम", "हेनरी"], ans: 1 },
-                { q: "समविभव पृष्ठ पर आवेश ले जाने में किया गया कार्य कितना होता है?", options: ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], ans: 2 }
-            ],
-            "अध्याय 3: विद्युत धारा": [
-                { q: "विद्युत धारा का SI मात्रक क्या है?", options: ["एम्पियर", "वोल्ट", "ओम", "वाट"], ans: 0 },
-                { q: "प्रतिरोध का SI मात्रक क्या होता है?", options: ["ओम", "कूलॉम", "हेनरी", "वेबर"], ans: 0 },
-                { q: "किरचॉफ का प्रथम नियम किस संरक्षण पर आधारित है?", options: ["ऊर्जा", "आवेश", "संवेग", "द्रव्यमान"], ans: 1 }
-            ],
-            "अध्याय 4: गतिमान आवेश और चुंबकत्व": [
-                { q: "चुंबकीय क्षेत्र का SI मात्रक क्या है?", options: ["टेस्ला", "न्यूटन", "जूल", "वोल्ट"], ans: 0 },
-                { q: "लॉरेंज बल का सूत्र क्या होता है?", options: ["F = q(E + v x B)", "F = qE", "F = ilB", "F = m·a"], ans: 0 },
-                { q: "गैल्वेनोमीटर को अमीटर में बदलने के लिए क्या जोड़ते हैं?", options: ["उच्च प्रतिरोध श्रेणी में", "निम्न प्रतिरोध समांतर में", "संधारित्र", "प्रेरक"], ans: 1 }
-            ],
-            "अध्याय 5: किरण प्रकाशिकी एवं प्रकाशिक यंत्र": [
-                { q: "निर्वात में प्रकाश की चाल कितनी होती है?", options: ["3 x 10^8 m/s", "2 x 10^8 m/s", "3 x 10^5 m/s", "1.5 x 10^8 m/s"], ans: 0 },
-                { q: "लेंस की क्षमता का मात्रक क्या है?", options: ["डायोप्टर", "मीटर", "सेंटीमीटर", "लक्स"], ans: 0 },
-                { q: "अवतल लेंस हमेशा कैसा प्रतिबिंब बनाता है?", options: ["आभासी और सीधा", "वास्तविक और उल्टा", "आभासी और उल्टा", "वास्तविक और सीधा"], ans: 0 }
-            ]
-        },
-        "रसायन शास्त्र (Chemistry)": {
-            "अध्याय 1: विलयन (Solutions)": [
-                { q: "मोललता (Molality) को किससे व्यक्त किया जाता है?", options: ["M", "m", "N", "X"], ans: 1 },
-                { q: "परासरण दाब का सूत्र क्या है?", options: ["pi = CRT", "pi = RT/C", "pi = CT/R", "pi = C/RT"], ans: 0 },
-                { q: "शुद्ध जल की मोलरता कितनी होती है?", options: ["18 M", "55.56 M", "1 M", "100 M"], ans: 1 }
-            ],
-            "अध्याय 2: वैद्युतरसायन (Electrochemistry)": [
-                { q: "1 फैराडे विद्युत का मान लगभग कितना होता है?", options: ["96500 C", "9650 C", "1.6 x 10^-19 C", "6.02 x 10^23 C"], ans: 0 },
-                { q: "सीसा संचायक सेल में किस अम्ल का उपयोग होता है?", options: ["HCl", "HNO3", "H2SO4", "CH3COOH"], ans: 2 },
-                { q: "मानक हाइड्रोजन इलेक्ट्रोड का विभव कितना माना जाता है?", options: ["1 V", "-1 V", "0 V", "0.5 V"], ans: 2 }
-            ],
-            "अध्याय 3: रासायनिक बलगतिकी": [
-                { q: "शून्य कोटि की अभिक्रिया के वेग स्थिरांक की इकाई क्या है?", options: ["mol L^-1 s^-1", "s^-1", "L mol^-1 s^-1", "mol L^-1"], ans: 0 },
-                { q: "प्रथम कोटि की अभिक्रिया का अर्द्ध-आयुकाल किस पर निर्भर करता है?", options: ["प्रारंभिक सांद्रता", "ताप पर", "दोनों", "किसी पर नहीं"], ans: 1 },
-                { q: "उत्प्रेरक अभिक्रिया की किस ऊर्जा को कम करता है?", options: ["सक्रियण ऊर्जा", "आंतरिक ऊर्जा", "स्थितिज ऊर्जा", "गतिज ऊर्जा"], ans: 0 }
-            ],
-            "अध्याय 4: d एवं f ब्लॉक के तत्व": [
-                { q: "संक्रमण तत्व (Transition Elements) किस ब्लॉक में आते हैं?", options: ["s-ब्लॉक", "p-ब्लॉक", "d-ब्लॉक", "f-ब्लॉक"], ans: 2 },
-                { q: "लैंथेनाइड संकुचन किसके लिए उत्तरदायी है?", options: ["Zr और Hf की समान त्रिज्या", "उच्च गलनांक", "रंगीन आयन", "चुंबकीय गुण"], ans: 0 },
-                { q: "KMnO4 में Mn की ऑक्सीकरण अवस्था क्या है?", options: ["+2", "+4", "+6", "+7"], ans: 3 }
-            ],
-            "अध्याय 5: उपसहसंयोजन यौगिक": [
-                { q: "उपसहसंयोजन संख्या (Coordination Number) किससे संबंधित है?", options: ["केंद्रीय धातु परमाणु", "लिगैंड की संख्या", "आयनन", "ऑक्सीकरण"], ans: 0 },
-                { q: "EDTA किस प्रकार का लिगैंड है?", options: ["एकदंतुर", "द्विदंतुर", "षट्दंतुर", "उभयदंतुर"], ans: 2 },
-                { q: "प्रकाशिक समावयवता कौन दिखाता है?", options: ["अष्टफलकीय संकुल", "रेखीय संकुल", "समतल वर्गाकार", "कोई नहीं"], ans: 0 }
-            ]
-        },
-        "गणित (Mathematics)": {
-            "अध्याय 1: संबंध एवं फलन": [
-                { q: "यदि A में 3 अवयव और B में 2 अवयव हैं, तो A x B में कितने अवयव होंगे?", options: ["5", "6", "8", "9"], ans: 1 },
-                { q: "तत्समक फलन (Identity Function) I(x) किसके बराबर होता है?", options: ["x", "1", "0", "x^2"], ans: 0 },
-                { q: "रिक्त संबंध (Empty Relation) कैसा संबंध होता है?", options: ["स्वतुल्य", "सममित", "संक्रामक", "सममित व संक्रामक दोनों"], ans: 3 }
-            ],
-            "अध्याय 2: प्रतिलोम त्रिकोणमितीय फलन": [
-                { q: "sin^-1(sin(pi/3)) का मुख्य मान क्या है?", options: ["pi/6", "pi/3", "pi/2", "2pi/3"], ans: 1 },
-                { q: "tan^-1(1) का मुख्य मान क्या होता है?", options: ["pi/6", "pi/4", "pi/3", "pi/2"], ans: 1 },
-                { q: "sin^-1(x) + cos^-1(x) किसके बराबर होता है?", options: ["0", "pi/4", "pi/2", "pi"], ans: 2 }
-            ],
-            "अध्याय 3: आव्यूह और सारणिक": [
-                { q: "यदि A एक 3x3 वर्ग आव्यूह है, तो |kA| किसके बराबर होगा?", options: ["k|A|", "k^2|A|", "k^3|A|", "3k|A|"], ans: 2 },
-                { q: "तत्समक आव्यूह के मुख्य विकर्ण का प्रत्येक अवयव होता है:", options: ["0", "1", "-1", "2"], ans: 1 },
-                { q: "यदि A सममित आव्यूह है, तो A' किसके बराबर होगा?", options: ["-A", "A", "A^-1", "0"], ans: 1 }
-            ],
-            "अध्याय 4: सांतत्य तथा अवकलनीयता": [
-                { q: "d/dx (sin x) क्या होता है?", options: ["-cos x", "cos x", "sin x", "-sin x"], ans: 1 },
-                { q: "d/dx (e^x) क्या होता है?", options: ["x·e^(x-1)", "e^x", "log x", "1/e^x"], ans: 1 },
-                { q: "d/dx (log x) (x > 0) क्या होता है?", options: ["1/x", "x", "e^x", "1"], ans: 0 }
-            ],
-            "अध्याय 5: समाकलन (Integrals)": [
-                { q: "∫ cos x dx का मान क्या है?", options: ["-sin x + C", "sin x + C", "tan x + C", "cos x + C"], ans: 1 },
-                { q: "∫ (1/x) dx का मान क्या है?", options: ["x + C", "log|x| + C", "-1/x^2 + C", "e^x + C"], ans: 1 },
-                { q: "∫ e^x dx का मान क्या है?", options: ["e^x + C", "x·e^x + C", "log x + C", "0"], ans: 0 }
-            ]
-        },
-        "जीव विज्ञान (Biology)": {
-            "अध्याय 1: पुष्पी पादपों में लैंगिक जनन": [
-                { q: "भ्रूणपोष (Endosperm) की सूत्रगुणता आवृतबीजी पौधों में क्या होती है?", options: ["n", "2n", "3n", "4n"], ans: 2 },
-                { q: "परागकण का अध्ययन क्या कहलाता है?", options: ["पैलिनोलॉजी", "साइटोलॉजी", "एम्ब्रियोलॉजी", "इकोलॉजी"], ans: 0 },
-                { q: "द्विनिषेचन किसकी प्रमुख विशेषता है?", options: ["ब्रायोफाइटा", "टेरिडोफाइटा", "आवृतबीजी", "अनावृतबीजी"], ans: 2 }
-            ],
-            "अध्याय 2: मानव जनन": [
-                { q: "शुक्राणुजनन कहाँ होता है?", options: ["अधिवृषण", "शुक्रजनन नलिका", "प्रोस्टेट ग्रंथि", "मूत्रमार्ग"], ans: 1 },
-                { q: "मानव में निषेचन सामान्यतः कहाँ होता है?", options: ["गर्भाशय", "अंडवाहिनी (Fallopian Tube)", "योनि", "अंडाशय"], ans: 1 },
-                { q: "कॉर्पस ल्यूटियम किस हार्मोन का स्रावण करता है?", options: ["एस्ट्रोजन", "प्रोजेस्टेरोन", "LH", "FSH"], ans: 1 }
-            ],
-            "अध्याय 3: जनन स्वास्थ्य": [
-                { q: "भारत में परिवार नियोजन कार्यक्रम कब शुरू हुआ?", options: ["1951", "1971", "1980", "1947"], ans: 0 },
-                { q: "MTP का पूर्ण रूप क्या है?", options: ["Medical Termination of Pregnancy", "Major Treatment of Pregnancy", "Multiple Twin Pregnancy", "इनमें से कोई नहीं"], ans: 0 },
-                { q: "IUD का एक उदाहरण कौन सा है?", options: ["कॉपर-टी (Cu-T)", "कंडोम", "गर्भनिरोधक गोली", "नसबंदी"], ans: 0 }
-            ],
-            "अध्याय 4: वंशागति और विविधता के सिद्धांत": [
-                { q: "आनुवंशिकी के जनक किसे कहा जाता है?", options: ["डार्विन", "ग्रेगर जॉन मेंडल", "वाटसन", "मॉर्गन"], ans: 1 },
-                { q: "मनुष्य में गुणसूत्रों की कुल संख्या कितनी होती है?", options: ["23", "44", "46", "48"], ans: 2 },
-                { q: "एकसंकर क्रॉस का फीनोटाइप अनुपात क्या होता है?", options: ["3:1", "1:2:1", "9:3:3:1", "1:1"], ans: 0 }
-            ],
-            "अध्याय 5: वंशागति का आणविक आधार": [
-                { q: "DNA का पूर्ण रूप क्या है?", options: ["डीऑक्सीराइबोन्यूक्लिक एसिड", "राइबोन्यूक्लिक एसिड", "अमीनो एसिड", "न्यूक्लिक अम्ल"], ans: 0 },
-                { q: "DNA में थायमिन की जगह RNA में क्या पाया जाता है?", options: ["एडेनिन", "ग्वानिन", "यूरेसिल", "साइटोसिन"], ans: 2 },
-                { q: "प्रतिकृतियन (Replication) किस एंजाइम द्वारा होता है?", options: ["DNA पॉलिमरेज़", "RNA पॉलिमरेज़", "लाइगेज़", "हेलिकेज़"], ans: 0 }
-            ]
-        }
-    };
+const rawBank = {
+  "भौतिकी (Physics)": {
+    "अध्याय 1: वैद्युत आवेश तथा क्षेत्र": [
+      { q: "विद्युत आवेश का SI मात्रक क्या है?", opts: ["वोल्ट", "कूलॉम", "एम्पियर", "ओम"], ans: 1 },
+      { q: "1 कूलॉम आवेश में कितने इलेक्ट्रॉन होते हैं?", opts: ["6.25 x 10^18", "1.6 x 10^-19", "9 x 10^9", "3 x 10^8"], ans: 0 },
+      { q: "विद्युत क्षेत्र की तीव्रता का SI मात्रक क्या है?", opts: ["N/C", "V/m^2", "J/C", "C/m"], ans: 0 }
+    ],
+    "अध्याय 2: स्थिर वैद्युत विभव तथा धारिता": [
+      { q: "विद्युत विभव का SI मात्रक क्या है?", opts: ["जूल", "वोल्ट", "वाट", "फैराड"], ans: 1 },
+      { q: "संधारित्र की धारिता का मात्रक क्या है?", opts: ["कूलॉम", "फैराड", "ओम", "हेनरी"], ans: 1 },
+      { q: "समविभव पृष्ठ पर आवेश ले जाने में किया गया कार्य क्या होता है?", opts: ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], ans: 2 }
+    ],
+    "अध्याय 3: विद्युत धारा": [
+      { q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["एम्पियर", "वोल्ट", "ओम", "वाट"], ans: 0 },
+      { q: "प्रतिरोध का SI मात्रक क्या है?", opts: ["ओम", "कूलॉम", "हेनरी", "वेबर"], ans: 0 },
+      { q: "किरचॉफ का पहला नियम किस संरक्षण पर आधारित है?", opts: ["ऊर्जा", "आवेश", "संवेग", "द्रव्यमान"], ans: 1 }
+    ],
+    "अध्याय 4: गतिमान आवेश और चुंबकत्व": [
+      { q: "चुंबकीय क्षेत्र का SI मात्रक क्या है?", opts: ["टेस्ला", "न्यूटन", "जूल", "वोल्ट"], ans: 0 },
+      { q: "लॉरेंज बल का सूत्र क्या है?", opts: ["F = q(E + v x B)", "F = qE", "F = ilB", "F = ma"], ans: 0 },
+      { q: "गैल्वेनोमीटर को अमीटर में कैसे बदलते हैं?", opts: ["उच्च प्रतिरोध श्रेणी में", "निम्न प्रतिरोध समांतर में", "संधारित्र लगाकर", "प्रेरक लगाकर"], ans: 1 }
+    ],
+    "अध्याय 5: किरण प्रकाशिकी एवं प्रकाशिक यंत्र": [
+      { q: "निर्वात में प्रकाश की चाल कितनी होती है?", opts: ["3 x 10^8 m/s", "2 x 10^8 m/s", "3 x 10^5 m/s", "1.5 x 10^8 m/s"], ans: 0 },
+      { q: "लेंस की क्षमता का मात्रक क्या है?", opts: ["डायोप्टर", "मीटर", "सेमी", "लक्स"], ans: 0 },
+      { q: "अवतल लेंस कैसा प्रतिबिंब बनाता है?", opts: ["आभासी और सीधा", "वास्तविक और उल्टा", "आभासी और उल्टा", "वास्तविक और सीधा"], ans: 0 }
+    ]
+  },
+  "रसायन शास्त्र (Chemistry)": {
+    "अध्याय 1: विलयन (Solutions)": [
+      { q: "मोललता को किस अक्षर से दर्शाते हैं?", opts: ["M", "m", "N", "X"], ans: 1 },
+      { q: "परासरण दाब का सूत्र क्या है?", opts: ["pi = CRT", "pi = RT/C", "pi = CT/R", "pi = C/RT"], ans: 0 },
+      { q: "शुद्ध जल की मोलरता कितनी होती है?", opts: ["18 M", "55.56 M", "1 M", "100 M"], ans: 1 }
+    ],
+    "अध्याय 2: वैद्युतरसायन (Electrochemistry)": [
+      { q: "1 फैराडे का मान लगभग कितना होता है?", opts: ["96500 C", "9650 C", "1.6 x 10^-19 C", "6.02 x 10^23 C"], ans: 0 },
+      { q: "सीसा संचायक सेल में कौन सा अम्ल होता है?", opts: ["HCl", "HNO3", "H2SO4", "CH3COOH"], ans: 2 },
+      { q: "मानक हाइड्रोजन इलेक्ट्रोड का विभव क्या माना जाता है?", opts: ["1 V", "-1 V", "0 V", "0.5 V"], ans: 2 }
+    ],
+    "अध्याय 3: रासायनिक बलगतिकी": [
+      { q: "शून्य कोटि अभिक्रिया के वेग स्थिरांक की इकाई क्या है?", opts: ["mol L^-1 s^-1", "s^-1", "L mol^-1 s^-1", "mol L^-1"], ans: 0 },
+      { q: "प्रथम कोटि अभिक्रिया का अर्द्ध-आयुकाल किस पर निर्भर करता है?", opts: ["सांद्रता", "ताप", "दोनों", "किसी पर नहीं"], ans: 1 },
+      { q: "उत्प्रेरक किस ऊर्जा को कम करता है?", opts: ["सक्रियण ऊर्जा", "आंतरिक ऊर्जा", "स्थितिज ऊर्जा", "गतिज ऊर्जा"], ans: 0 }
+    ],
+    "अध्याय 4: d एवं f ब्लॉक के तत्व": [
+      { q: "संक्रमण तत्व किस ब्लॉक में होते हैं?", opts: ["s-ब्लॉक", "p-ब्लॉक", "d-ब्लॉक", "f-ब्लॉक"], ans: 2 },
+      { q: "लैंथेनाइड संकुचन किससे जुड़ा है?", opts: ["Zr और Hf की समान त्रिज्या", "उच्च गलनांक", "रंग", "चुंबकत्व"], ans: 0 },
+      { q: "KMnO4 में Mn की ऑक्सीकरण संख्या क्या है?", opts: ["+2", "+4", "+6", "+7"], ans: 3 }
+    ],
+    "अध्याय 5: उपसहसंयोजन यौगिक": [
+      { q: "उपसहसंयोजन संख्या किससे संबंधित है?", opts: ["केंद्रीय धातु परमाणु", "लिगैंड संख्या", "आयनन", "ऑक्सीकरण"], ans: 0 },
+      { q: "EDTA कैसा लिगैंड है?", opts: ["एकदंतुर", "द्विदंतुर", "षट्दंतुर", "उभयदंतुर"], ans: 2 },
+      { q: "प्रकाशिक समावयवता कौन दिखाता है?", opts: ["अष्टफलकीय संकुल", "रेखीय संकुल", "समतल वर्गाकार", "कोई नहीं"], ans: 0 }
+    ]
+  },
+  "गणित (Mathematics)": {
+    "अध्याय 1: संबंध एवं फलन": [
+      { q: "यदि A में 3 और B में 2 अवयव हैं, तो A x B में कितने अवयव होंगे?", opts: ["5", "6", "8", "9"], ans: 1 },
+      { q: "तत्समक फलन I(x) किसके बराबर होता है?", opts: ["x", "1", "0", "x^2"], ans: 0 },
+      { q: "रिक्त संबंध कैसा संबंध होता है?", opts: ["स्वतुल्य", "सममित", "संक्रामक", "सममित व संक्रामक दोनों"], ans: 3 }
+    ],
+    "अध्याय 2: प्रतिलोम त्रिकोणमितीय फलन": [
+      { q: "sin^-1(sin(pi/3)) का मुख्य मान क्या है?", opts: ["pi/6", "pi/3", "pi/2", "2pi/3"], ans: 1 },
+      { q: "tan^-1(1) का मुख्य मान क्या है?", opts: ["pi/6", "pi/4", "pi/3", "pi/2"], ans: 1 },
+      { q: "sin^-1(x) + cos^-1(x) किसके बराबर है?", opts: ["0", "pi/4", "pi/2", "pi"], ans: 2 }
+    ],
+    "अध्याय 3: आव्यूह और सारणिक": [
+      { q: "यदि A एक 3x3 आव्यूह है, तो |kA| किसके बराबर होगा?", opts: ["k|A|", "k^2|A|", "k^3|A|", "3k|A|"], ans: 2 },
+      { q: "तत्समक आव्यूह के मुख्य विकर्ण का मान होता है:", opts: ["0", "1", "-1", "2"], ans: 1 },
+      { q: "यदि A सममित आव्यूह है, तो A' किसके बराबर है?", opts: ["-A", "A", "A^-1", "0"], ans: 1 }
+    ],
+    "अध्याय 4: सांतत्य तथा अवकलनीयता": [
+      { q: "d/dx (sin x) क्या होता है?", opts: ["-cos x", "cos x", "sin x", "-sin x"], ans: 1 },
+      { q: "d/dx (e^x) क्या होता है?", opts: ["xe^(x-1)", "e^x", "log x", "1/e^x"], ans: 1 },
+      { q: "d/dx (log x) (x > 0) क्या होता है?", opts: ["1/x", "x", "e^x", "1"], ans: 0 }
+    ],
+    "अध्याय 5: समाकलन (Integrals)": [
+      { q: "∫ cos x dx का मान क्या है?", opts: ["-sin x + C", "sin x + C", "tan x + C", "cos x + C"], ans: 1 },
+      { q: "∫ (1/x) dx का मान क्या है?", opts: ["x + C", "log|x| + C", "-1/x^2 + C", "e^x + C"], ans: 1 },
+      { q: "∫ e^x dx का मान क्या है?", opts: ["e^x + C", "xe^x + C", "log x + C", "0"], ans: 0 }
+    ]
+  },
+  "जीव विज्ञान (Biology)": {
+    "अध्याय 1: पुष्पी पादपों में लैंगिक जनन": [
+      { q: "आवृतबीजी में भ्रूणपोष की सूत्रगुणता क्या होती है?", opts: ["n", "2n", "3n", "4n"], ans: 2 },
+      { q: "परागकण का अध्ययन क्या कहलाता है?", opts: ["पैलिनोलॉजी", "साइटोलॉजी", "एम्ब्रियोलॉजी", "इकोलॉजी"], ans: 0 },
+      { q: "द्विनिषेचन किसकी विशेषता है?", opts: ["ब्रायोफाइटा", "टेरिडोफाइटा", "आवृतबीजी", "अनावृतबीजी"], ans: 2 }
+    ],
+    "अध्याय 2: मानव जनन": [
+      { q: "शुक्राणुजनन कहाँ होता है?", opts: ["अधिवृषण", "शुक्रजनन नलिका", "प्रोस्टेट", "मूत्रमार्ग"], ans: 1 },
+      { q: "मानव में निषेचन सामान्यतः कहाँ होता है?", opts: ["गर्भाशय", "अंडवाहिनी", "योनि", "अंडाशय"], ans: 1 },
+      { q: "कॉर्पस ल्यूटियम किस हार्मोन का स्रावण करता है?", opts: ["एस्ट्रोजन", "प्रोजेस्टेरोन", "LH", "FSH"], ans: 1 }
+    ],
+    "अध्याय 3: जनन स्वास्थ्य": [
+      { q: "भारत में परिवार नियोजन कार्यक्रम कब शुरू हुआ?", opts: ["1951", "1971", "1980", "1947"], ans: 0 },
+      { q: "MTP का पूर्ण रूप क्या है?", opts: ["Medical Termination of Pregnancy", "Major Treatment of Pregnancy", "Multiple Twin Pregnancy", "कोई नहीं"], ans: 0 },
+      { q: "IUD का उदाहरण कौन सा है?", opts: ["कॉपर-टी", "कंडोम", "गोली", "नसबंदी"], ans: 0 }
+    ],
+    "अध्याय 4: वंशागति और विविधता के सिद्धांत": [
+      { q: "आनुवंशिकी के जनक कौन हैं?", opts: ["डार्विन", "ग्रेगर जॉन मेंडल", "वाटसन", "मॉर्गन"], ans: 1 },
+      { q: "मनुष्य में कुल गुणसूत्र कितने होते हैं?", opts: ["23", "44", "46", "48"], ans: 2 },
+      { q: "एकसंकर क्रॉस का फीनोटाइप अनुपात क्या है?", opts: ["3:1", "1:2:1", "9:3:3:1", "1:1"], ans: 0 }
+    ],
+    "अध्याय 5: वंशागति का आणविक आधार": [
+      { q: "DNA का पूर्ण रूप क्या है?", opts: ["डीऑक्सीराइबोन्यूक्लिक एसिड", "राइबोन्यूक्लिक एसिड", "अमीनो एसिड", "न्यूक्लिक अम्ल"], ans: 0 },
+      { q: "RNA में थायमिन की जगह क्या होता है?", opts: ["एडेनिन", "ग्वानिन", "यूरेसिल", "साइटोसिन"], ans: 2 },
+      { q: "DNA प्रतिकृतियन किस एंजाइम से होता है?", opts: ["DNA पॉलिमरेज़", "RNA पॉलिमरेज़", "लाइगेज़", "हेलिकेज़"], ans: 0 }
+    ]
+  }
+};
 
-    const testData = {};
-    Object.keys(baseData).forEach(function(subj) {
-        testData[subj] = {};
-        Object.keys(baseData[subj]).forEach(function(chap) {
-            const list = baseData[subj][chap].slice();
-            const baseLen = list.length;
-            let count = baseLen + 1;
-            while (list.length < 50) {
-                const sample = list[(count - 1) % baseLen];
-                list.push({
-                    q: "[सेट " + Math.ceil(count / baseLen) + "] " + sample.q,
-                    options: sample.options.slice(),
-                    ans: sample.ans
-                });
-                count++;
-            }
-            testData[subj][chap] = list;
-        });
-    });
-
-    let currentSubject = "", currentChapter = "", currentQuestions = [];
-    let currentIndex = 0, userAnswers = [], timerInterval = null, timeLeft = 1800;
-
-    function hideAll() {
-        ["subject-screen", "chapter-screen", "quiz-screen", "result-screen"].forEach(function(id) {
-            document.getElementById(id).classList.add("hidden");
-        });
-        if (timerInterval) clearInterval(timerInterval);
+const quizBank = {};
+for (const sub in rawBank) {
+  quizBank[sub] = {};
+  for (const chap in rawBank[sub]) {
+    const base = rawBank[sub][chap];
+    const full = [];
+    for (let i = 0; i < 50; i++) {
+      const item = base[i % base.length];
+      const setNo = Math.floor(i / base.length) + 1;
+      full.push({
+        q: "[सेट " + setNo + "] " + item.q,
+        opts: item.opts,
+        ans: item.ans
+      });
     }
+    quizBank[sub][chap] = full;
+  }
+}
 
-    function showSubjects() {
-        hideAll();
-        document.getElementById("subject-screen").classList.remove("hidden");
-        const list = document.getElementById("subject-list");
-        list.innerHTML = "";
-        Object.keys(testData).forEach(function(subject) {
-            const div = document.createElement("div");
-            div.className = "card";
-            div.textContent = subject;
-            div.addEventListener("click", function() { showChapters(subject); });
-            list.appendChild(div);
-        });
+let selSub = "", selChap = "", qs = [], idxNow = 0, picks = [], secLeft = 1800, clock = null;
+
+function showScreen(id) {
+  ["scr-subject", "scr-chapter", "scr-quiz", "scr-result"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+  if (id !== "scr-quiz" && clock) clearInterval(clock);
+}
+
+function renderSubjects() {
+  showScreen("scr-subject");
+  const wrap = document.getElementById("list-subject");
+  wrap.innerHTML = "";
+  Object.keys(quizBank).forEach(sub => {
+    const el = document.createElement("div");
+    el.className = "card";
+    el.textContent = sub;
+    el.onclick = () => renderChapters(sub);
+    wrap.appendChild(el);
+  });
+}
+
+function renderChapters(sub) {
+  selSub = sub;
+  showScreen("scr-chapter");
+  document.getElementById("title-subject").textContent = sub;
+  const wrap = document.getElementById("list-chapter");
+  wrap.innerHTML = "";
+  Object.keys(quizBank[sub]).forEach(chap => {
+    const el = document.createElement("div");
+    el.className = "card chap-card";
+    el.innerHTML = chap + "<br><small style='font-weight:normal;font-size:13px;'>50 प्रश्न • 30 मिनट</small>";
+    el.onclick = () => beginTest(chap);
+    wrap.appendChild(el);
+  });
+}
+
+function beginTest(chap) {
+  selChap = chap;
+  qs = quizBank[selSub][selChap];
+  idxNow = 0;
+  picks = new Array(qs.length).fill(null);
+  secLeft = 1800;
+  showScreen("scr-quiz");
+  document.getElementById("q-chap").textContent = chap;
+  runClock();
+  drawQuestion();
+}
+
+function runClock() {
+  paintClock();
+  clock = setInterval(() => {
+    secLeft--;
+    paintClock();
+    if (secLeft <= 0) {
+      clearInterval(clock);
+      finishTest();
     }
+  }, 1000);
+}
 
-    function showChapters(subject) {
-        currentSubject = subject;
-        hideAll();
-        document.getElementById("chapter-screen").classList.remove("hidden");
-        document.getElementById("selected-subject-title").textContent = subject;
-        const list = document.getElementById("chapter-list");
-        list.innerHTML = "";
-        Object.keys(testData[subject]).forEach(function(chapter) {
-            const div = document.createElement("div");
-            div.className = "card chapter-card";
-            div.innerHTML = chapter + "<br><small style='font-weight:normal;font-size:13px;'>50 प्रश्न • 30 मिनट</small>";
-            div.addEventListener("click", function() { startQuiz(chapter); });
-            list.appendChild(div);
-        });
+function paintClock() {
+  const m = Math.floor(secLeft / 60);
+  const s = secLeft % 60;
+  document.getElementById("q-timer").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function drawQuestion() {
+  const item = qs[idxNow];
+  document.getElementById("q-num").innerHTML = "<b>प्रश्न " + (idxNow + 1) + " / " + qs.length + "</b>";
+  document.getElementById("q-text").textContent = "प्र." + (idxNow + 1) + ". " + item.q;
+  const optBox = document.getElementById("q-opts");
+  optBox.innerHTML = "";
+  const tags = ["क", "ख", "ग", "घ"];
+  item.opts.forEach((op, i) => {
+    const div = document.createElement("div");
+    div.className = "opt" + (picks[idxNow] === i ? " active-opt" : "");
+    div.textContent = "(" + tags[i] + ") " + op;
+    div.onclick = () => { picks[idxNow] = i; drawQuestion(); };
+    optBox.appendChild(div);
+  });
+  document.getElementById("btn-prev").style.visibility = idxNow === 0 ? "hidden" : "visible";
+  drawPalette();
+}
+
+function drawPalette() {
+  const pal = document.getElementById("q-palette");
+  pal.innerHTML = "";
+  qs.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.className = "pbtn" + (picks[i] !== null ? " done" : "") + (i === idxNow ? " curr" : "");
+    b.textContent = i + 1;
+    b.onclick = () => { idxNow = i; drawQuestion(); };
+    pal.appendChild(b);
+  });
+}
+
+function finishTest() {
+  if (clock) clearInterval(clock);
+  let right = 0, wrong = 0, skip = 0, rev = "";
+  qs.forEach((item, i) => {
+    const p = picks[i];
+    let st = "छोड़ा गया", col = "#4b5563";
+    if (p === null) {
+      skip++;
+    } else if (p === item.ans) {
+      right++;
+      st = "सही";
+      col = "#047857";
+    } else {
+      wrong++;
+      st = "गलत (आपका उत्तर: " + item.opts[p] + ")";
+      col = "#b91c1c";
     }
+    rev += "<div class='rev-item'><b>प्र." + (i + 1) + ": " + item.q + "</b><br>" +
+           "<span style='color:" + col + ";font-weight:bold;'>" + st + "</span> | " +
+           "<span style='color:#047857;'>सही उत्तर: " + item.opts[item.ans] + "</span></div>";
+  });
+  const total = right - wrong * 0.25;
+  showScreen("scr-result");
+  document.getElementById("res-sub").textContent = selSub + " — " + selChap;
+  document.getElementById("res-score").textContent = total.toFixed(2);
+  document.getElementById("res-right").textContent = right;
+  document.getElementById("res-wrong").textContent = wrong;
+  document.getElementById("res-skip").textContent = skip;
+  document.getElementById("res-review").innerHTML = rev;
+}
 
-    function startQuiz(chapter) {
-        currentChapter = chapter;
-        currentQuestions = testData[currentSubject][chapter];
-        currentIndex = 0;
-        userAnswers = new Array(currentQuestions.length).fill(null);
-        timeLeft = 30 * 60;
+document.getElementById("btn-back-sub").onclick = renderSubjects;
+document.getElementById("btn-home").onclick = renderSubjects;
+document.getElementById("btn-prev").onclick = () => { if (idxNow > 0) { idxNow--; drawQuestion(); } };
+document.getElementById("btn-clear").onclick = () => { picks[idxNow] = null; drawQuestion(); };
+document.getElementById("btn-next").onclick = () => { if (idxNow < qs.length - 1) { idxNow++; drawQuestion(); } };
+document.getElementById("btn-submit").onclick = finishTest;
 
-        hideAll();
-        document.getElementById("quiz-screen").classList.remove("hidden");
-        document.getElementById("chapter-title-quiz").textContent = chapter;
-        startTimer();
-        renderQuestion();
-    }
-
-    function startTimer() {
-        updateTimerText();
-        timerInterval = setInterval(function() {
-            timeLeft--;
-            updateTimerText();
-            if (timeLeft <= 0) {
-                clearInterval(timerInterval);
-                submitTest();
-            }
-        }, 1000);
-    }
-
-    function updateTimerText() {
-        const mins = Math.floor(timeLeft / 60);
-        const secs = timeLeft % 60;
-        document.getElementById("timer-display").textContent =
-            (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
-    }
-
-    function renderQuestion() {
-        const qObj = currentQuestions[currentIndex];
-        document.getElementById("question-counter").textContent = "प्रश्न " + (currentIndex + 1) + " / " + currentQuestions.length;
-        document.getElementById("question-text").textContent = "प्र. " + (currentIndex + 1) + ". " + qObj.q;
-
-        const optContainer = document.getElementById("options-container");
-        optContainer.innerHTML = "";
-        const labels = ["क", "ख", "ग", "घ"];
-
-        qObj.options.forEach(function(opt, idx) {
-            const div = document.createElement("div");
-            div.className = "option" + (userAnswers[currentIndex] === idx ? " selected" : "");
-            div.textContent = "(" + labels[idx] + ") " + opt;
-            div.addEventListener("click", function() {
-                userAnswers[currentIndex] = idx;
-                renderQuestion();
-            });
-            optContainer.appendChild(div);
-        });
-
-        document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
-        renderPalette();
-    }
-
-    function renderPalette() {
-        const palette = document.getElementById("question-pale<!DOCTYPE html>
-<html lang="hi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bihar Board Class 12th PCMB टेस्ट पोर्टल</title>
-    <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', 'Noto Sans Devanagari', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f0f2f5; margin: 0; padding: 15px; color: #333; }
-        .container { max-width: 850px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
-        h1, h2 { text-align: center; color: #1a202c; margin-top: 0; }
-        .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
-        .card { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 25px 15px; text-align: center; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 6px rgba(37,99,235,0.2); }
-        .card:hover { transform: translateY(-3px); }
-        .chapter-card { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 4px 6px rgba(5,150,105,0.2); }
-        .btn { background: #374151; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; }
-        .btn:hover { background: #1f2937; }
-        .header-bar { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 12px 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-        .timer { background: #fee2e2; color: #dc2626; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 16px; }
-        .option { display: block; background: #f8fafc; margin: 10px 0; padding: 14px; border-radius: 8px; cursor: pointer; border: 2px solid #e2e8f0; font-size: 16px; }
-        .option.selected { border-color: #2563eb; background: #dbeafe; font-weight: 600; }
-        .palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e2e8f0; }
-        .p-btn { width: 34px; height: 34px; border: 1px solid #cbd5e1; background: #fff; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; }
-        .p-btn.answered { background: #10b981; color: white; border-color: #059669; }
-        .p-btn.active { border: 2px solid #2563eb; }
-        .hidden { display: none; }
-        .stat-box { display: flex; justify-content: space-around; background: #f8fafc; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px; }
-        .stat { text-align: center; }
-        .stat h3 { margin: 0; font-size: 24px; }
-        .review-item { text-align: left; padding: 12px; border-bottom: 1px solid #eee; font-size: 15px; }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <div id="subject-screen">
-        <div style="text-align: center;"><span class="badge">बिहार बोर्ड • कक्षा 12वीं (PCMB)</span></div>
-        <h1>इंटरमीडिएट ऑनलाइन टेस्ट पोर्टल</h1>
-        <p style="text-align: center; color: #64748b;">अपना विषय चुनें (भौतिकी, रसायन शास्त्र, गणित, जीव विज्ञान)</p>
-        <div class="grid" id="subject-list"></div>
-    </div>
-
-    <div id="chapter-screen" class="hidden">
-        <button class="btn" id="back-to-subjects-btn">← विषयों पर वापस जाएं</button>
-        <h2 id="selected-subject-title" style="margin-top: 15px;">अध्याय</h2>
-        <p style="text-align: center; color: #64748b;">प्रत्येक अध्याय में 50 वस्तुनिष्ठ प्रश्न (समय: 30 मिनट)</p>
-        <div class="grid" id="chapter-list"></div>
-    </div>
-
-    <div id="quiz-screen" class="hidden">
-        <div class="header-bar">
-            <span id="question-counter" style="font-weight: bold; color: #1e293b;">प्रश्न 1 / 50</span>
-            <span id="chapter-title-quiz" style="color: #475569; font-weight: 600;"></span>
-            <span class="timer" id="timer-display">30:00</span>
-        </div>
-
-        <h3 id="question-text" style="line-height: 1.6; color: #0f172a;"></h3>
-        <div id="options-container"></div>
-
-        <div style="display: flex; justify-content: space-between; margin-top: 20px; flex-wrap: wrap; gap: 10px;">
-            <button class="btn" id="prev-btn">← पिछला</button>
-            <button class="btn" id="clear-btn" style="background: #64748b;">उत्तर हटाएं</button>
-            <button class="btn" id="next-btn" style="background: #2563eb;">सेव करें और आगे बढ़ें →</button>
-            <button class="btn" id="submit-btn" style="background: #059669;">टेस्ट सबमिट करें</button>
-        </div>
-
-        <div class="palette" id="question-palette"></div>
-    </div>
-
-    <div id="result-screen" class="hidden" style="text-align: center;">
-        <h1>परीक्षा परिणाम</h1>
-        <p id="summary-subtitle" style="color: #64748b; font-weight: 600;"></p>
-        <div class="stat-box">
-            <div class="stat"><h3 id="res-score" style="color: #2563eb;">0</h3><small>कुल अंक</small></div>
-            <div class="stat"><h3 id="res-correct" style="color: #059669;">0</h3><small>सही (+1)</small></div>
-            <div class="stat"><h3 id="res-wrong" style="color: #dc2626;">0</h3><small>गलत (-0.25)</small></div>
-            <div class="stat"><h3 id="res-skip" style="color: #64748b;">0</h3><small>छोड़े गए</small></div>
-        </div>
-        <button class="btn" id="restart-btn" style="background: #2563eb; margin-bottom: 20px;">दूसरा टेस्ट दें</button>
-        <div id="answer-review" style="max-height: 350px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;"></div>
-    </div>
-</div>
-
-<script>
-(function() {
-    const baseData = {
-        "भौतिकी (Physics)": {
-            "अध्याय 1: वैद्युत आवेश तथा क्षेत्र": [
-                { q: "विद्युत आवेश का SI मात्रक क्या होता है?", options: ["वोल्ट", "कूलॉम", "एम्पियर", "ओम"], ans: 1 },
-                { q: "एक कूलॉम आवेश में कितने इलेक्ट्रॉन होते हैं?", options: ["6.25 x 10^18", "1.6 x 10^-19", "9 x 10^9", "3 x 10^8"], ans: 0 },
-                { q: "विद्युत क्षेत्र की तीव्रता का SI मात्रक क्या है?", options: ["N/C", "V/m^2", "J/C", "C/m"], ans: 0 },
-                { q: "विद्युत द्विध्रुव के अक्षीय स्थिति में विद्युत क्षेत्र किसके समानुपाती होता है?", options: ["1/r", "1/r^2", "1/r^3", "r^3"], ans: 2 },
-                { q: "गाउस के नियम के अनुसार बंद पृष्ठ से गुजरने वाला कुल फ्लक्स कितना होता है?", options: ["q / e0", "e0 / q", "q * e0", "4pi*q"], ans: 0 }
-            ],
-            "अध्याय 2: स्थिर वैद्युत विभव तथा धारिता": [
-                { q: "विद्युत विभव का SI मात्रक क्या है?", options: ["जूल", "वोल्ट", "वाट", "फैराड"], ans: 1 },
-                { q: "संधारित्र की धारिता का मात्रक क्या होता है?", options: ["कूलॉम", "फैराड", "ओम", "हेनरी"], ans: 1 },
-                { q: "संधारित्र की प्लेटों के बीच परावैद्युत डालने पर धारिता पर क्या असर पड़ता है?", options: ["बढ़ती है", "घटती है", "समान रहती है", "शून्य होती है"], ans: 0 },
-                { q: "समविभव पृष्ठ पर आवेश ले जाने में किया गया कार्य कितना होता है?", options: ["धनात्मक", "ऋणात्मक", "शून्य", "अनंत"], ans: 2 },
-                { q: "C धारिता के तीन संधारित्र श्रेणीक्रम में जुड़े हैं, तुल्य धारिता होगी:", options: ["3C", "C/3", "C", "2C/3"], ans: 1 }
-            ]
-        },
-        "रसायन शास्त्र (Chemistry)": {
-            "अध्याय 1: विलयन (Solutions)": [
-                { q: "मोललता (Molality) को किससे व्यक्त किया जाता है?", options: ["M", "m", "N", "X"], ans: 1 },
-                { q: "परासरण दाब का सूत्र क्या है?", options: ["pi = CRT", "pi = RT/C", "pi = CT/R", "pi = C/RT"], ans: 0 },
-                { q: "वाष्प दाब का आपेक्षिक अवनमन किसके बराबर होता है?", options: ["विलेय के मोल प्रभाज", "विलायक के मोल प्रभाज", "मोलरता", "नॉर्मलता"], ans: 0 },
-                { q: "शुद्ध जल की मोलरता कितनी होती है?", options: ["18 M", "55.56 M", "1 M", "100 M"], ans: 1 },
-                { q: "अर्द्धपारगम्य झिल्ली से केवल किसके अणु गुजर सकते हैं?", options: ["विलेय", "विलायक", "आयन", "दोनों"], ans: 1 }
-            ],
-            "अध्याय 2: वैद्युतरसायन (Electrochemistry)": [
-                { q: "विद्युत अपघट्य के चालन का मात्रक क्या है?", options: ["ओम", "सीमेंस (S)", "वोल्ट", "कूलॉम"], ans: 1 },
-                { q: "1 फैराडे विद्युत का मान लगभग कितना होता है?", options: ["96500 C", "9650 C", "1.6 x 10^-19 C", "6.02 x 10^23 C"], ans: 0 },
-                { q: "सीसा संचायक सेल में किस अम्ल का उपयोग होता है?", options: ["HCl", "HNO3", "H2SO4", "CH3COOH"], ans: 2 },
-                { q: "मानक हाइड्रोजन इलेक्ट्रोड (SHE) का विभव कितना माना जाता है?", options: ["1 V", "-1 V", "0 V", "0.5 V"], ans: 2 },
-                { q: "विशिष्ट चालकता की इकाई क्या है?", options: ["Ohm cm", "Ohm^-1 cm^-1", "S cm", "mol cm^-1"], ans: 1 }
-            ]
-        },
-        "गणित (Mathematics)": {
-            "अध्याय 1: प्रतिलोम त्रिकोणमितीय फलन": [
-                { q: "sin^-1(sin(pi/3)) का मुख्य मान क्या है?", options: ["pi/6", "pi/3", "pi/2", "2pi/3"], ans: 1 },
-                { q: "tan^-1(1) का मुख्य मान क्या होता है?", options: ["pi/6", "pi/4", "pi/3", "pi/2"], ans: 1 },
-                { q: "sin^-1(x) + cos^-1(x) किसके बराबर होता है?", options: ["0", "pi/4", "pi/2", "pi"], ans: 2 },
-                { q: "2 tan^-1(x) किसके बराबर होता है?", options: ["tan^-1(2x/(1-x^2))", "tan^-1(2x/(1+x^2))", "sin^-1(2x/(1-x^2))", "cos^-1(2x/(1+x^2))"], ans: 0 },
-                { q: "cos^-1(-1/2) का मुख्य मान क्या है?", options: ["pi/3", "2pi/3", "4pi/3", "pi/6"], ans: 1 }
-            ],
-            "अध्याय 2: आव्यूह और सारणिक": [
-                { q: "यदि A एक 3x3 वर्ग आव्यूह है, तो |kA| किसके बराबर होगा?", options: ["k|A|", "k^2|A|", "k^3|A|", "3k|A|"], ans: 2 },
-                { q: "तत्समक आव्यूह के मुख्य विकर्ण का प्रत्येक अवयव होता है:", options: ["0", "1", "-1", "2"], ans: 1 },
-                { q: "यदि A सममित आव्यूह है, तो A' किसके बराबर होगा?", options: ["-A", "A", "A^-1", "0"], ans: 1 },
-                { q: "सारणिक | cos x, -sin x ; sin x, cos x | का मान क्या है?", options: ["0", "1", "-1", "cos 2x"], ans: 1 },
-                { q: "किसी वर्ग आव्यूह A के लिए (A')' किसके बराबर होता है?", options: ["A'", "A", "-A", "2A"], ans: 1 }
-            ]
-        },
-        "जीव विज्ञान (Biology)": {
-            "अध्याय 1: पुष्पी पादपों में लैंगिक जनन": [
-                { q: "भ्रूणपोष (Endosperm) की सूत्रगुणता आवृतबीजी पौधों में क्या होती है?", options: ["n", "2n", "3n", "4n"], ans: 2 },
-                { q: "परागकण का अध्ययन क्या कहलाता है?", options: ["पैलिनोलॉजी", "साइटोलॉजी", "एम्ब्रियोलॉजी", "इकोलॉजी"], ans: 0 },
-                { q: "द्विनिषेचन किसकी प्रमुख विशेषता है?", options: ["ब्रायोफाइटा", "टेरिडोफाइटा", "आवृतबीजी", "अनावृतबीजी"], ans: 2 },
-                { q: "निषेचन के बाद बीजांड किसमें परिवर्तित होता है?", options: ["फल", "बीज", "भ्रूणकोष", "परागकोष"], ans: 1 },
-                { q: "वायु परागण किसमें पाया जाता है?", options: ["मक्का", "गुलाब", "सूरजमुखी", "आम"], ans: 0 }
-            ],
-            "अध्याय 2: मानव जनन": [
-                { q: "शुक्राणुजनन कहाँ होता है?", options: ["अधिवृषण", "शुक्रजनन नलिका", "प्रोस्टेट ग्रंथि", "मूत्रमार्ग"], ans: 1 },
-                { q: "मानव में निषेचन सामान्यतः कहाँ होता है?", options: ["गर्भाशय", "अंडवाहिनी (Fallopian Tube)", "योनि", "अंडाशय"], ans: 1 },
-                { q: "कॉर्पस ल्यूटियम किस हार्मोन का स्रावण करता है?", options: ["एस्ट्रोजन", "प्रोजेस्टेरोन", "LH", "FSH"], ans: 1 },
-                { q: "मनुष्य में अंडाशय की संख्या कितनी होती है?", options: ["1 जोड़ी", "1", "3", "4"], ans: 0 },
-                { q: "प्रथम स्तनपान (Colostrum) में कौन सी प्रतिरक्षी होती है?", options: ["IgG", "IgA", "IgM", "IgE"], ans: 1 }
-            ]
-        }
-    };
-
-    const testData = {};
-    Object.keys(baseData).forEach(function(subj) {
-        testData[subj] = {};
-        Object.keys(baseData[subj]).forEach(function(chap) {
-            const list = baseData[subj][chap].slice();
-            const baseLen = list.length;
-            let count = baseLen + 1;
-            while (list.length < 50) {
-                const sample = list[(count - 1) % baseLen];
-                list.push({
-                    q: "[सेट " + Math.ceil(count / baseLen) + "] " + sample.q,
-                    options: sample.options.slice(),
-                    ans: sample.ans
-                });
-                count++;
-            }
-            testData[subj][chap] = list;
-        });
-    });
-
-    let currentSubject = "", currentChapter = "", currentQuestions = [];
-    let currentIndex = 0, userAnswers = [], timerInterval = null, timeLeft = 1800;
-
-    function hideAll() {
-        ["subject-screen", "chapter-screen", "quiz-screen", "result-screen"].forEach(function(id) {
-            document.getElementById(id).classList.add("hidden");
-        });
-        if (timerInterval) clearInterval(timerInterval);
-    }
-
-    function showSubjects() {
-        hideAll();
-        document.getElementById("subject-screen").classList.remove("hidden");
-        const list = document.getElementById("subject-list");
-        list.innerHTML = "";
-        Object.keys(testData).forEach(function(subject) {
-            const div = document.createElement("div");
-            div.className = "card";
-            div.textContent = subject;
-            div.addEventListener("click", function() { showChapters(subject); });
-            list.appendChild(div);
-        });
-    }
-
-    function showChapters(subject) {
-        currentSubject = subject;
-        hideAll();
-        document.getElementById("chapter-screen").classList.remove("hidden");
-        document.getElementById("selected-subject-title").textContent = subject;
-        const list = document.getElementById("chapter-list");
-        list.innerHTML = "";
-        Object.keys(testData[subject]).forEach(function(chapter) {
-            const div = document.createElement("div");
-            div.className = "card chapter-card";
-            div.innerHTML = chapter + "<br><small style='font-weight:normal;font-size:13px;'>50 प्रश्न • 30 मिनट</small>";
-            div.addEventListener("click", function() { startQuiz(chapter); });
-            list.appendChild(div);
-        });
-    }
-
-    function startQuiz(chapter) {
-        currentChapter = chapter;
-        currentQuestions = testData[currentSubject][chapter];
-        currentIndex = 0;
-        userAnswers = new Array(currentQuestions.length).fill(null);
-        timeLeft = 30 * 60;
-
-        hideAll();
-        document.getElementById("quiz-screen").classList.remove("hidden");
-        document.getElementById("chapter-title-quiz").textContent = chapter;
-        startTimer();
-        renderQuestion();
-    }
-
-    function startTimer() {
-        updateTimerText();
-        timerInterval = setInterval(function() {
-            timeLeft--;
-            updateTimerText();
-            if (timeLeft <= 0) {
-                clearInterval(timerInterval);
-                submitTest();
-            }
-        }, 1000);
-    }
-
-    function updateTimerText() {
-        const mins = Math.floor(timeLeft / 60);
-        const secs = timeLeft % 60;
-        document.getElementById("timer-display").textContent =
-            (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
-    }
-
-    function renderQuestion() {
-        const qObj = currentQuestions[currentIndex];
-        document.getElementById("question-counter").textContent = "प्रश्न " + (currentIndex + 1) + " / " + currentQuestions.length;
-        document.getElementById("question-text").textContent = "प्र. " + (currentIndex + 1) + ". " + qObj.q;
-
-        const optContainer = document.getElementById("options-container");
-        optContainer.innerHTML = "";
-        const labels = ["क", "ख", "ग", "घ"];
-
-        qObj.options.forEach(function(opt, idx) {
-            const div = document.createElement("div");
-            div.className = "option" + (userAnswers[currentIndex] === idx ? " selected" : "");
-            div.textContent = "(" + labels[idx] + ") " + opt;
-            div.addEventListener("click", function() {
-                userAnswers[currentIndex] = idx;
-                renderQuestion();
-            });
-            optContainer.appendChild(div);
-        });
-
-        document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
-        renderPalette();
-    }
-
-    function renderPalette() {
-        const palette = document.getElementById("question-palette");
-        palette.innerHTML = "";
-        currentQuestions.forEach(function(_, idx) {
-            const btn = document.createElement("button");
-            btn.className = "p-btn" + (userAnswers[idx] !== null ? " answered" : "") + (idx === currentIndex ? " active" : "");
-            btn.textContent = idx + 1;
-            btn.addEventListener("click", function() {
-                currentIndex = idx;
-                renderQuestion();
-            });
-            palette.appendChild(btn);
-        });
-    }
-
-    function submitTest() {
-        if (timerInterval) clearInterval(timerInterval);
-        let correct = 0, wrong = 0, skip = 0;
-        let reviewHTML = "<h3 style='margin-top:0;'>उत्तर कुंजी और समीक्षा</h3>";
-
-        currentQuestions.forEach(function(q, idx) {
-            const uAns = userAnswers[idx];
-            let statusColor = "#64748b", statusText = "छोड़ा गया";
-
-            if (uAns === null) {
-                skip++;
-            } else if (uAns === q.ans) {
-                correct++;
-                statusColor = "#059669";
-                statusText = "सही";
-            } else {
-                wrong++;
-                statusColor = "#dc2626";
-                statusText = "गलत (आपका उत्तर: " + q.options[uAns] + ")";
-            }
-
-            reviewHTML += "<div class='review-item'><strong>प्र." + (idx + 1) + ": " + q.q + "</strong><br>" +
-                "<span style='color:" + statusColor + ";font-weight:600;'>" + statusText + "</span> | " +
-                "<span style='color:#059669;'>सही उत्तर: " + q.options[q.ans] + "</span></div>";
-        });
-
-        const finalScore = (correct * 1) - (wrong * 0.25);
-        hideAll();
-        document.getElementById("result-screen").classList.remove("hidden");
-        document.getElementById("summary-subtitle").textContent = currentSubject + " — " + currentChapter;
-        document.getElementById("res-score").textContent = finalScore.toFixed(2);
-        document.getElementById("res-correct").textContent = correct;
-        document.getElementById("res-wrong").textContent = wrong;
-        document.getElementById("res-skip").textContent = skip;
-        document.getElementById("answer-review").innerHTML = reviewHTML;
-    }
-
-    document.getElementById("back-to-subjects-btn").addEventListener("click", showSubjects);
-    document.getElementById("restart-btn").addEventListener("click", showSubjects);
-    document.getElementById("prev-btn").addEventListener("click", function() {
-        if (currentIndex > 0) { currentIndex--; renderQuestion(); }
-    });
-    document.getElementById("clear-btn").addEventListener("click", function() {
-        userAnswers[currentIndex] = null;
-        renderQuestion();
-    });
-    document.getElementById("next-btn").addEventListener("click", function() {
-        if (currentIndex < currentQuestions.length - 1) { currentIndex++; renderQuestion(); }
-    });
-    document.getElementById("submit-btn").addEventListener("click", submitTest);
-
-    showSubjects();
-})();
+renderSubjects();
 </script>
 </body>
 </html>
